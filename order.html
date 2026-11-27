@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>케이크 주문 · 단미 DANMI</title>
+  <link rel="icon" href="images/logo-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <img src="images/logo-mark.svg" alt="">
+      <strong>단미</strong><span>DANMI</span>
+    </a>
+    <button class="nav-toggle" aria-label="메뉴 열기">☰</button>
+    <nav class="nav">
+      <a href="index.html#menu">메뉴</a>
+      <a href="index.html#about">소개</a>
+      <a href="index.html#how">주문 방법</a>
+      <a href="index.html#visit">오시는 길</a>
+      <a href="order.html" class="btn btn-primary btn-sm">주문하기</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="page-head">
+    <div class="eyebrow en">ORDER</div>
+    <h1>케이크 주문서</h1>
+    <p>작성한 주문서를 카카오톡으로 보내주시면 확인 후 연락드려요. 결제는 픽업 시 매장에서 해주세요.</p>
+  </div>
+
+  <form id="orderForm" class="order-layout" novalidate>
+    <div>
+      <!-- 1. Cakes -->
+      <div class="panel">
+        <h2><span class="num">1</span>케이크 선택</h2>
+        <div class="pick-list" id="pickList"></div>
+      </div>
+
+      <!-- 2. Pickup -->
+      <div class="panel">
+        <h2><span class="num">2</span>픽업 / 배달</h2>
+        <div class="field">
+          <label>수령 방법<span class="req">*</span></label>
+          <div class="radio-group">
+            <label><input type="radio" name="method" value="매장 픽업" checked><span>매장 픽업</span></label>
+            <label><input type="radio" name="method" value="배달 (요청)"><span>배달 요청</span></label>
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="date">날짜<span class="req">*</span></label>
+            <input type="date" id="date" name="date" required>
+            <span class="hint" id="dateHint"></span>
+          </div>
+          <div class="field">
+            <label for="time">시간<span class="req">*</span></label>
+            <select id="time" name="time" required></select>
+          </div>
+        </div>
+        <div class="field" id="addressField" hidden>
+          <label for="address">배달 주소<span class="req">*</span></label>
+          <input type="text" id="address" name="address" placeholder="배달 가능 지역은 카카오톡으로 확인해 드려요">
+        </div>
+      </div>
+
+      <!-- 3. Details -->
+      <div class="panel">
+        <h2><span class="num">3</span>레터링 & 요청사항</h2>
+        <div class="field">
+          <label for="lettering">레터링 문구 <span class="hint">(무료, 최대 20자)</span></label>
+          <input type="text" id="lettering" name="lettering" maxlength="20" placeholder="예) 사랑하는 엄마 생신 축하해요">
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="candle">초</label>
+            <select id="candle" name="candle">
+              <option>필요 없음</option>
+              <option>긴 초</option>
+              <option>숫자 초</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="candleNote">초 개수 / 숫자</label>
+            <input type="text" id="candleNote" name="candleNote" placeholder="예) 3개 / 숫자 30">
+          </div>
+        </div>
+        <div class="field">
+          <label for="memo">기타 요청사항</label>
+          <textarea id="memo" name="memo" placeholder="알레르기, 포장, 기타 요청사항을 적어주세요"></textarea>
+        </div>
+      </div>
+
+      <!-- 4. Customer -->
+      <div class="panel">
+        <h2><span class="num">4</span>주문자 정보</h2>
+        <div class="row-2">
+          <div class="field">
+            <label for="name">이름<span class="req">*</span></label>
+            <input type="text" id="name" name="name" required autocomplete="name">
+          </div>
+          <div class="field">
+            <label for="phone">연락처<span class="req">*</span></label>
+            <input type="tel" id="phone" name="phone" required placeholder="010-0000-0000" autocomplete="tel">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Summary -->
+    <aside class="panel summary">
+      <h2>주문 요약</h2>
+      <ul class="summary-items" id="summaryItems"></ul>
+      <div class="summary-total"><span>예상 금액</span><span id="total">0원</span></div>
+      <div class="notice">
+        <ul>
+          <li>온라인 결제는 없어요. 픽업 시 매장에서 결제해 주세요.</li>
+          <li>픽업 최소 <span data-shop="minLeadDays"></span>일 전까지 주문해 주세요.</li>
+          <li>카카오톡 확인 메시지를 받으면 주문이 확정됩니다.</li>
+        </ul>
+      </div>
+      <p class="error" id="error"></p>
+      <button type="submit" class="btn btn-kakao btn-block" id="submitBtn">카카오톡으로 주문 보내기</button>
+    </aside>
+  </form>
+</main>
+
+<!-- Send modal -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <h2 id="modalTitle">주문서가 준비됐어요!</h2>
+    <p>주문 내용이 복사되었어요. 카카오톡 채팅창이 열리면 <b>붙여넣기</b> 후 전송해 주세요.</p>
+    <pre id="orderText"></pre>
+    <div class="modal-actions">
+      <a class="btn btn-kakao btn-block" id="openKakao" data-kakao-link>카카오톡 채팅 열기</a>
+      <button type="button" class="btn btn-outline" id="copyAgain">주문 내용 다시 복사</button>
+      <button type="button" class="btn" id="closeModal" style="background:none;color:var(--muted)">닫기</button>
+      <div class="copied" id="copied"></div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <p>© <span id="year"></span> 단미 DANMI</p>
+    <p>문의 <span data-shop="phone"></span> · 카카오톡 <a data-kakao-link><span data-shop="kakaoId"></span></a></p>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script src="js/order.js"></script>
+</body>
+</html>

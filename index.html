@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>단미 DANMI · 수제 케이크</title>
+  <meta name="description" content="단미 DANMI — 매일 정성껏 만드는 수제 케이크. 카카오톡으로 간편하게 주문하세요.">
+  <link rel="icon" href="images/logo-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="container">
+    <a href="index.html" class="brand">
+      <img src="images/logo-mark.svg" alt="">
+      <strong>단미</strong><span>DANMI</span>
+    </a>
+    <button class="nav-toggle" aria-label="메뉴 열기">☰</button>
+    <nav class="nav">
+      <a href="#menu">메뉴</a>
+      <a href="#about">소개</a>
+      <a href="#how">주문 방법</a>
+      <a href="#visit">오시는 길</a>
+      <a href="order.html" class="btn btn-primary btn-sm">주문하기</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <div>
+        <div class="eyebrow en">HANDMADE CAKE STUDIO</div>
+        <h1>달콤한 아름다움,<br><em>단미</em>의 케이크</h1>
+        <p>좋은 재료로 매일 아침 정성껏 만드는 수제 케이크.<br>소중한 날, 단미가 함께할게요.</p>
+        <div class="hero-actions">
+          <a href="order.html" class="btn btn-primary">케이크 주문하기</a>
+          <a href="#menu" class="btn btn-outline">메뉴 보기</a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <img class="h2" src="images/pistachio-strawberry.webp" alt="">
+        <img class="h1" src="images/tiramisu.webp" alt="">
+        <img class="h3" src="images/chocolate.webp" alt="">
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section id="menu" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow en">OUR CAKES</div>
+        <h2>단미의 케이크</h2>
+        <p>모든 케이크는 주문 후 제작됩니다. 사이즈와 레터링을 선택할 수 있어요.</p>
+      </div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section">
+    <div class="container about">
+      <div class="about-img"><img src="images/strawberry-cream.jpg" alt="딸기 생크림 케이크" style="border-radius:50%"></div>
+      <div>
+        <div class="eyebrow en">ABOUT DANMI</div>
+        <h2>단(甘)하고 미(美)한,<br>단미</h2>
+        <p>‘단미’는 달콤함과 아름다움을 담은 이름이에요. 동물성 생크림과 제철 과일, 좋은 초콜릿만 사용해 너무 달지 않고 부드러운 케이크를 만듭니다.</p>
+        <p>생일, 기념일, 감사의 마음을 전하고 싶은 날 — 원하는 문구를 담아 세상에 하나뿐인 케이크를 준비해 드려요.</p>
+        <div class="features">
+          <div class="feature"><b>100%</b><span>동물성 생크림</span></div>
+          <div class="feature"><b>당일</b><span>아침 제작</span></div>
+          <div class="feature"><b>무료</b><span>레터링</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How to order -->
+  <section id="how" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow en">HOW TO ORDER</div>
+        <h2>카카오톡으로 간편하게 주문하세요</h2>
+        <p>온라인 결제 없이, 주문서 작성 후 카카오톡으로 보내주시면 끝!</p>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>케이크 선택</h3><p>주문 페이지에서 케이크와 사이즈, 수량을 골라주세요.</p></div>
+        <div class="step"><h3>주문서 작성</h3><p>픽업 날짜·시간과 레터링 문구 등을 입력해 주세요.</p></div>
+        <div class="step"><h3>카카오톡 전송</h3><p>자동으로 작성된 주문 내용을 단미 카카오톡 채널로 보내주세요.</p></div>
+        <div class="step"><h3>주문 확정</h3><p>카카오톡으로 확인 메시지를 받으면 주문이 확정됩니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section">
+    <div class="container">
+      <div class="cta">
+        <h2>특별한 날을 위한 케이크, 지금 주문하세요</h2>
+        <p>픽업 최소 <span data-shop="minLeadDays"></span>일 전까지 주문해 주세요.</p>
+        <div class="hero-actions" style="justify-content:center">
+          <a href="order.html" class="btn btn-kakao" id="ctaOrder">주문서 작성하기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="visit">
+  <div class="container">
+    <div>
+      <a href="index.html" class="brand" style="margin-bottom:12px">
+        <img src="images/logo-mark.svg" alt=""><strong>단미</strong><span>DANMI</span>
+      </a>
+      <p>© <span id="year"></span> 단미 DANMI. All rights reserved.</p>
+    </div>
+    <ul>
+      <li><b>주소</b><span data-shop="address"></span></li>
+      <li><b>영업시간</b><span data-shop="hours"></span></li>
+      <li><b>전화</b><span data-shop="phone"></span></li>
+      <li><b>카카오톡</b><a data-kakao-link><span data-shop="kakaoId"></span></a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/common.js"></script>
+<script>
+  document.getElementById("ctaOrder").insertAdjacentHTML("afterbegin", KAKAO_SVG);
+  document.getElementById("menuGrid").innerHTML = CAKES.map(c => `
+    <article class="cake-card">
+      <div class="cake-thumb">
+        ${c.tag ? `<span class="cake-tag">${c.tag}</span>` : ""}
+        <img src="${c.img}" alt="${c.name} 케이크" loading="lazy">
+      </div>
+      <div class="cake-body">
+        <span class="en">${c.en.toUpperCase()}</span>
+        <h3>${c.name}</h3>
+        <p>${c.desc}</p>
+        <div class="cake-foot">
+          <span class="price">${formatWon(c.price)} <small>~</small></span>
+          <a class="btn btn-outline btn-sm" href="order.html?cake=${c.id}">주문하기</a>
+        </div>
+      </div>
+    </article>`).join("");
+</script>
+</body>
+</html>
